@@ -19,4 +19,4 @@
 
 站名 / 域名、分组、问题描述、证据链接、发现时间。模板见 [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/)。
 
-重大改动先开 issue 讨论。数据文件格式见 [data/2026-11-ranking.json](data/2026-11-ranking.json)；改数据文件请附来源与日期。
+重大改动先开 issue 讨论。数据文件格式见 [data/2026-12-ranking.json](data/2026-12-ranking.json)；改数据文件请附来源与日期。

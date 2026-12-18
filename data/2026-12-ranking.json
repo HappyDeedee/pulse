@@ -1,0 +1,61 @@
+{
+  "month": "2026-12",
+  "updated_at": "Fri 2026-12-18 10:49 AM CST (UTC+08:00)",
+  "source": "https://pulse.deedee.tech/best",
+  "note": "2026 年 12 月推荐榜共 0 个站入选（/best 与 /best/gpt、/best/codex、/best/gemini、/best/grok 均显示本月暂无入选，按规则不补位）。Codex 榜取 GPT 主榜。原因：有站方可用率的 5,605 个分组里只有 2,631 个同时有 7 天和 30 天读数；全站还没有分组拿到新标准（v4）「推荐」建议，有两档读数且都达标的 926 个分组中 923 个仍待按新标准检测（据 2026-12-18 10:52 公开 board.json 计算）。",
+  "monthly_picks": {
+    "gpt": [],
+    "codex": "same as gpt (Codex 榜取 GPT 主榜）",
+    "empty_this_month": [
+      "Claude Code",
+      "Codex",
+      "便宜 Claude",
+      "GPT",
+      "Gemini",
+      "Grok"
+    ]
+  },
+  "top_by_model": {
+    "updated_at": "Fri 2026-12-18 10:49 AM CST (UTC+08:00)",
+    "source": "https://pulse.deedee.tech/",
+    "note": "multiplier 为首页显示的实付倍率；三组都是「能用」档，7 天可用率均低于 95% 达标线。Claude、Gemini、Grok 本期暂无达到「能用」档的分组。",
+    "claude": [],
+    "gpt": [
+      {
+        "station": "cf.xiaoqie.xyz",
+        "tier": "能用",
+        "multiplier": 0.11,
+        "availability_7d": 93.3,
+        "availability_30d": 93.9,
+        "site_url": "https://pulse.deedee.tech/site/cf.xiaoqie.xyz"
+      },
+      {
+        "station": "keyanapi.cn",
+        "tier": "能用",
+        "multiplier": 0.45,
+        "availability_7d": 94.6,
+        "availability_30d": 96.6,
+        "site_url": "https://pulse.deedee.tech/site/keyanapi.cn"
+      },
+      {
+        "station": "www.ezaiclub.com",
+        "tier": "能用",
+        "multiplier": 1.8,
+        "availability_7d": 94.2,
+        "availability_30d": 95.4,
+        "site_url": "https://pulse.deedee.tech/site/www.ezaiclub.com"
+      }
+    ],
+    "gemini": [],
+    "grok": []
+  },
+  "coverage": {
+    "updated_at": "Fri 2026-12-18 10:49 AM CST (UTC+08:00)",
+    "sites_indexed": 8910,
+    "sites_monitored": 1221,
+    "sites_with_availability": 784,
+    "groups_with_availability": 5613,
+    "sites_self_tested": 1087,
+    "sites_tested": 516
+  }
+}

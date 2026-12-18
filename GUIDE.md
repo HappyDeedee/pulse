@@ -1,6 +1,6 @@
 # 选站与接入指南
 
-> Pulse 站内教程的浓缩版。详细版见每节链接，以站内为准。
+> Pulse 站内教程的浓缩版（同步于 2026-12-18）。详细版见站内[入门指南](https://pulse.deedee.tech/guide)和每节链接，以站内为准。
 
 ## 中转站是什么
 
@@ -9,7 +9,7 @@
 | 形态 | 你拿到什么 | 能接 Claude Code / Codex | 上游账号在谁手里 | 主要风险 |
 | --- | --- | --- | --- | --- |
 | 官方 API | 官方 Key，按量计费 | 能 | 你自己 | 地区与付款限制 |
-| 中转站 | 站方 base_url + Key，按分组倍率扣费 | 能 | 站方 | 掺水降智、断供跑路、内容被看到 |
+| 中转站 | 站方 base_url + Key，按分组倍率扣费 | 能 | 站方 | 掺水降智、断供停服、内容被看到 |
 | 镜像站 | 仿官方的网页聊天界面 | 一般不能 | 站方 | 模型不透明、会员到期 |
 | 拼车 | 共享的订阅账号 | 多数不能（网页额度） | 车主 | 违反条款、整车封号 |
 | 公益站 | 免费或赠送额度的接口 | 能（多数是中转站） | 站方 | 额度和开放范围随时变化 |
@@ -22,12 +22,12 @@
 
 1. 看 7 天和 30 天两个窗口的可用率，都不低于 95% 才算达标。
 2. 一个站不等于一条线路，认准站点域名、分组名、模型名三件套。
-3. 真伪看统一标准实测结论，不看站方写的模型名；未测不等于通过。
-4. 实付 = 官方价 × 分组倍率 ÷ 充值汇率，三个数缺一个都算不准；缓存读写另算。
-5. 看跑路信号：运营主体、客服响应、账单明细、价格异常波动。
+3. 真伪看新标准（v4）建议：推荐、能用、待复核、不建议；不看站方写的模型名。「待按新标准检测」只是还没有新结论，不等于通过，也不进推荐和排名。
+4. 实付倍率 = 分组倍率 ÷ 已核汇率，未核汇率不换算；缓存折合倍率只有能复算时才显示，没有缓存价或用量明细时不能凭经验估算。
+5. 看可核实的风险信号：运营主体、客服响应、账单明细、价格异常波动。
 6. 不要大额充值，用多少充多少；正式用之前先小额跑一段时间。
 
-详细版：[中转站评测怎么看](https://pulse.deedee.tech/learn/relay-ranking-guide) · [跑路前的可核实信号](https://pulse.deedee.tech/learn/relay-risk-signals) · [怎么判断掺水、降智、假模型](https://pulse.deedee.tech/learn/fake-model)
+详细版：[中转站评测怎么看](https://pulse.deedee.tech/learn/relay-ranking-guide) · [可核实的风险信号](https://pulse.deedee.tech/learn/relay-risk-signals) · [怎么判断掺水、降智、假模型](https://pulse.deedee.tech/learn/fake-model)
 
 ## 5 个危险信号
 
@@ -44,10 +44,10 @@
 第一次用一个站，60 秒内按这个顺序测一遍：
 
 1. 小额充值，建一把临时 Key。
-2. 去 [pulse.deedee.tech/probe](https://pulse.deedee.tech/probe) 测一次模型真实性。
+2. 去 [pulse.deedee.tech/probe](https://pulse.deedee.tech/probe) 按统一标准测一次（费用由你的 Key 承担；单次检测是证据，不是官方认证）。
 3. 普通请求和流式请求各发一条。
 4. 工具调用、图片、长上下文分别测一遍。
-5. 按实付 = 分组倍率 ÷ 已核汇率对账单，核对 Token、倍率、扣费。
+5. 核对返回 usage、站内扣费和余额变化，三者对不上就把缓存折合当作未知。
 6. 撤销临时 Key，备一条备用线路。
 
 ## 怎么接 Claude Code
@@ -65,6 +65,10 @@ export ANTHROPIC_AUTH_TOKEN=sk-你的中转站Key
 
 注意：Key 别写进项目里的 `.claude/settings.json`，那个文件会随仓库提交。凭据生效后，请求不再用 claude.ai 订阅额度，而是按站方分组倍率扣你的余额。
 
+## 怎么接 Codex
+
+在用户目录的 `config.toml` 里定义 `model_providers`，写 `base_url`（站点的 OpenAI 兼容地址，通常以 /v1 结尾）、`env_key` 和 `wire_api = "responses"`，Key 放在 `env_key` 指向的环境变量里。Key 写进用户级配置，不要提交到项目仓库。
+
 详细版：[Claude Code 怎么接入中转站](https://pulse.deedee.tech/learn/claude-code-setup) · [Codex 怎么接入中转站](https://pulse.deedee.tech/learn/codex-setup) · [Kiro 渠道怎么接](https://pulse.deedee.tech/learn/kiro-relay)
 
 ## 怎么核对计费
@@ -80,5 +84,5 @@ export ANTHROPIC_AUTH_TOKEN=sk-你的中转站Key
 1. 用多少充多少，最大损失就是账户余额。
 2. 给每个工具单独建 Key 并设置额度上限，不要一把 Key 用到底。
 3. 不要把私钥、密码、生产凭据放进对话。
-4. 看分组的 7 天和 30 天可用率，而不是只看今天能不能用。
+4. 看分组的 7 天和 30 天可用率、连续失败格子和最近更新时间，而不是只看今天能不能用。
 5. 接好之后先跑一次检测，确认模型是真的再长期用。
